@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Am Esstisch · At the Dinner Table — German conversation skit</title>
+<style>
+  :root{
+    --bg:#0f1226; --card:#1a1e3a; --ink:#eef1ff; --muted:#a6add6; --line:#2c315a;
+    --grn:#3ecf8e; --blu:#5b9dff; --pur:#c084fc; --gold:#ffcf5c; --red:#ff6b6b; --orange:#ff9f5c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 800px at 15% -10%,#1c2350 0%,#0f1226 55%) fixed;
+    color:var(--ink);line-height:1.65}
+  .wrap{max-width:920px;margin:0 auto;padding:30px 22px 90px}
+  .flag{height:8px;border-radius:8px;background:linear-gradient(90deg,#111 33%,#dd0000 33% 66%,#ffce00 66%);margin-bottom:22px}
+  .crumb{color:var(--muted);font-size:.85rem;letter-spacing:.5px;text-transform:uppercase}
+  h1{font-size:2rem;margin:6px 0 4px;letter-spacing:-.5px}
+  h1 .sub{display:block;font-weight:400;color:var(--muted);font-size:1.05rem;margin-top:6px}
+  h2{font-size:1.3rem;margin:34px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .n{background:var(--gold);color:#0f1226;font-size:.85rem;font-weight:800;border-radius:8px;padding:3px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+  .muted{color:var(--muted)}
+  .de{font-weight:600;color:#fff}
+  .cast{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+  .castc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex:1;min-width:200px}
+  .castc .av{font-size:1.8rem}
+  .castc b{display:block}
+  .castc .role{color:var(--muted);font-size:.85rem}
+  .scene{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 12px;margin-top:14px}
+  .line{display:flex;gap:12px;padding:12px 12px;border-bottom:1px solid #20264a;align-items:flex-start}
+  .line:last-child{border-bottom:none}
+  .av{font-size:1.5rem;line-height:1.2;flex-shrink:0;width:34px;text-align:center}
+  .txt{flex:1}
+  .nm{font-size:.78rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px}
+  .nm.papa{color:var(--blu)} .nm.mama{color:var(--pur)} .nm.ananya{color:var(--gold)} .nm.navya{color:var(--orange)}
+  .txt .de{font-size:1.06rem;display:inline}
+  .ic{margin-left:6px;font-size:1.05rem}
+  .tr{color:var(--muted);font-size:.88rem;margin-top:3px}
+  .playScene{background:var(--blu);color:#0f1226;border:none;border-radius:8px;padding:5px 11px;
+    font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .playScene:hover{filter:brightness(1.08)}
+
+  /* vocab glossary */
+  .voctitle{margin:12px 0 2px;font-size:1rem;color:var(--gold)}
+  .voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+  .vitem{background:#171b38;border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px}
+  .vitem .vic{font-size:1.3rem;flex-shrink:0}
+  .vitem .de{font-size:.98rem}
+  .vitem .tr{margin-top:1px;font-size:.8rem}
+  .art{font-weight:800}
+  .art.der{color:var(--blu)} .art.die{color:var(--red)} .art.das{color:var(--grn)}
+
+  .callout{border-left:4px solid var(--gold);background:#191d3a;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px}
+  .callout b{color:var(--gold)}
+  footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
+
+  /* audio */
+  .speak{cursor:pointer;position:relative;transition:background .15s,box-shadow .15s;border-radius:6px;padding:1px 3px}
+  .speak:hover{background:rgba(62,207,142,.16);box-shadow:0 0 0 2px rgba(62,207,142,.35)}
+  .speak.playing{background:rgba(255,207,92,.22);box-shadow:0 0 0 2px rgba(255,207,92,.55)}
+  .speak::after{content:"🔊";font-size:.7em;opacity:0;margin-left:5px;transition:opacity .15s}
+  .speak:hover::after{opacity:.85}
+  .audiobar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    background:rgba(20,24,51,.94);backdrop-filter:blur(8px);border:1px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin-bottom:6px}
+  .audiobar .lbl{font-size:.85rem;color:var(--muted)}
+  .btn{background:#242a52;color:var(--ink);border:1px solid var(--line);border-radius:9px;
+    padding:7px 12px;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#2e356a}
+  .btn.on{background:var(--gold);color:#0f1226;border-color:var(--gold);font-weight:700}
+  #novoice{display:none;background:#3a2320;border:1px solid var(--red);color:#ffd7d2;
+    border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="flag"></div>
+  <div class="crumb">Das deutsche Projekt · Sonder-Lektion · Dialog</div>
+  <h1>🍽️ Am Esstisch
+    <span class="sub">At the Dinner Table — an Indian family's evening meal in Austria</span>
+  </h1>
+
+  <div class="audiobar">
+    <span class="lbl">🔊 <b>Tap any German sentence to hear it.</b></span>
+    <button class="btn" id="slowBtn">🐢 Slower mode: off</button>
+    <button class="btn" id="stopBtn">⏹ Stop</button>
+  </div>
+  <div id="novoice">⚠️ No German voice found. On Windows: <b>Settings → Time &amp; Language → Speech → Manage voices → Add → Deutsch</b>, then reload. (Microsoft Edge usually has German voices built in.)</div>
+
+  <p class="muted">A whole dinner from “<i>food's ready!</i>” to “<i>let's do the dishes</i>” — packed with the words for food, crockery, kitchen tools, and talking about taste. Read each scene, tap the lines to hear them, then test yourself with the vocabulary list at the end.</p>
+
+  <!-- CAST -->
+  <div class="cast">
+    <div class="castc"><span class="av">👨</span><div><b>Papa</b><span class="role">der Vater · the father</span></div></div>
+    <div class="castc"><span class="av">👩</span><div><b>Mama</b><span class="role">die Mutter · the mother</span></div></div>
+    <div class="castc"><span class="av">👧</span><div><b>Ananya</b><span class="role">die Tochter · daughter</span></div></div>
+    <div class="castc"><span class="av">🧒</span><div><b>Navya</b><span class="role">die Tochter · daughter</span></div></div>
+  </div>
+
+  <!-- SCENE 1 -->
+  <h2><span class="n">1</span> Mama ruft alle zum Essen <button class="playScene" data-scene="s1">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Mum calls everyone to the table.</p>
+  <div class="scene" id="s1">
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Das Essen ist fertig! Kommt bitte alle zum Essen!</span><span class="ic">🍲🔔</span><div class="tr">Dinner is ready! Everyone please come and eat!</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Ananya, Navya, wascht euch die Hände und kommt an den Tisch!</span><span class="ic">🧼🙌</span><div class="tr">Ananya, Navya, wash your hands and come to the table!</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Ich komme gleich! Es riecht wunderbar hier.</span><span class="ic">👃✨</span><div class="tr">I'm coming right away! It smells wonderful in here.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ich habe großen Hunger, Mama!</span><span class="ic">😋</span><div class="tr">I'm very hungry, Mum!</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Was gibt es heute zum Abendessen?</span><span class="ic">🍽️❓</span><div class="tr">What's for dinner today?</div></div></div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <h2><span class="n">2</span> Was wurde heute gekocht? <button class="playScene" data-scene="s2">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">What's been cooked today.</p>
+  <div class="scene" id="s2">
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Heute habe ich Dal, Reis, Chapati und Aloo Gobi gekocht.</span><span class="ic">🍛🍚🫓🥔</span><div class="tr">Today I cooked dal, rice, chapati and aloo gobi (potato-cauliflower).</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Es gibt auch Raita und ein bisschen Mango-Chutney.</span><span class="ic">🥣🥭</span><div class="tr">There's also raita and a little mango chutney.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Wunderbar! Aloo Gobi ist mein Lieblingsessen.</span><span class="ic">❤️🥔</span><div class="tr">Wonderful! Aloo gobi is my favourite dish.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Und was gibt es zum Nachtisch?</span><span class="ic">🍮</span><div class="tr">And what's for dessert?</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Zum Nachtisch gibt es Kheer, einen süßen Reispudding.</span><span class="ic">🍚🍯</span><div class="tr">For dessert there's kheer, a sweet rice pudding.</div></div></div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <h2><span class="n">3</span> Wie wurde es gekocht? <button class="playScene" data-scene="s3">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Indian food, cooked in Austria — and how.</p>
+  <div class="scene" id="s3">
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Mama, wie hast du das Dal gekocht?</span><span class="ic">🍛❓</span><div class="tr">Mum, how did you cook the dal?</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Zuerst habe ich die Linsen im Schnellkochtopf gekocht.</span><span class="ic">🫘♨️</span><div class="tr">First I cooked the lentils in the pressure cooker.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Dann habe ich Zwiebeln, Knoblauch, Ingwer und Tomaten in Öl gebraten.</span><span class="ic">🧅🧄🫚🍅</span><div class="tr">Then I fried onions, garlic, ginger and tomatoes in oil.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Ich habe Kreuzkümmel, Kurkuma und Koriander hinzugefügt.</span><span class="ic">🌿🟡</span><div class="tr">I added cumin, turmeric and coriander.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Die indischen Gewürze kaufen wir in einem indischen Geschäft hier in Wien.</span><span class="ic">🛒🇦🇹</span><div class="tr">We buy the Indian spices at an Indian shop here in Vienna.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Das frische Gemüse habe ich heute auf dem Markt gekauft.</span><span class="ic">🥬🛍️</span><div class="tr">I bought the fresh vegetables at the market today.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">In Österreich ist es nicht immer leicht, frische Chilis zu finden.</span><span class="ic">🌶️</span><div class="tr">In Austria it's not always easy to find fresh chillies.</div></div></div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <h2><span class="n">4</span> Den Tisch decken <button class="playScene" data-scene="s4">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Setting the table — the girls help Mum. (Crockery &amp; kitchen items galore.)</p>
+  <div class="scene" id="s4">
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Mädchen, bitte deckt den Tisch.</span><span class="ic">🍽️</span><div class="tr">Girls, please set the table.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Ich hole die Teller aus dem Schrank.</span><span class="ic">🍽️🚪</span><div class="tr">I'll get the plates from the cupboard.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ich bringe die Schüsseln, die Löffel und die Gabeln.</span><span class="ic">🥣🥄🍴</span><div class="tr">I'll bring the bowls, the spoons and the forks.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Stellt bitte auch die Gläser und den Krug mit Wasser auf den Tisch.</span><span class="ic">🥛🏺💧</span><div class="tr">Please also put the glasses and the jug of water on the table.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Wo sind die Messer und die Servietten?</span><span class="ic">🔪🧻</span><div class="tr">Where are the knives and the napkins?</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Die Messer sind in der Schublade neben dem Herd.</span><span class="ic">🗄️🔥</span><div class="tr">The knives are in the drawer next to the stove.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ich lege die Servietten neben die Teller.</span><span class="ic">🧻🍽️</span><div class="tr">I'll put the napkins next to the plates.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Vergesst die Schöpfkelle für das Dal nicht!</span><span class="ic">🥄🍛</span><div class="tr">Don't forget the ladle for the dal!</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Die kleine Schüssel ist für das Raita, die große Schüssel für den Reis.</span><span class="ic">🥣🍚</span><div class="tr">The small bowl is for the raita, the big bowl for the rice.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Ich lege die warmen Chapatis in einen Korb mit einem Tuch.</span><span class="ic">🫓🧺</span><div class="tr">I'll put the warm chapatis in a basket with a cloth.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Der Reis ist noch im Topf, das Dal in der Pfanne auf dem Herd.</span><span class="ic">🍚🥘🔥</span><div class="tr">The rice is still in the pot, the dal in the pan on the stove.</div></div></div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <h2><span class="n">5</span> Das Essen servieren <button class="playScene" data-scene="s5">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Serving up and talking about the dishes.</p>
+  <div class="scene" id="s5">
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Setzt euch, bitte. Das Essen wird sonst kalt.</span><span class="ic">🪑</span><div class="tr">Sit down, please. Otherwise the food gets cold.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Ananya, gibst du mir bitte den Reis?</span><span class="ic">🍚</span><div class="tr">Ananya, could you give me the rice please?</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Hier ist der Reis, Papa. Möchtest du auch Dal?</span><span class="ic">🍚🍛</span><div class="tr">Here's the rice, Dad. Would you like dal too?</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Ja, gern. Und ein Chapati, bitte.</span><span class="ic">🫓</span><div class="tr">Yes, gladly. And one chapati, please.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Navya, möchtest du Aloo Gobi und etwas Joghurt?</span><span class="ic">🥔🥛</span><div class="tr">Navya, would you like aloo gobi and some yogurt?</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ja, bitte, aber nur ein bisschen. Ich nehme mehr Reis.</span><span class="ic">🍚</span><div class="tr">Yes please, but only a little. I'll take more rice.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Nimm auch ein Stück Zitrone und etwas Salat dazu.</span><span class="ic">🍋🥗</span><div class="tr">Take a piece of lemon and some salad with it too.</div></div></div>
+  </div>
+
+  <!-- SCENE 6 -->
+  <h2><span class="n">6</span> Reichen und aufessen <button class="playScene" data-scene="s6">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Passing dishes around — and finishing what would spoil.</p>
+  <div class="scene" id="s6">
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Kannst du mir bitte das Salz und den Pfeffer reichen?</span><span class="ic">🧂</span><div class="tr">Could you pass me the salt and the pepper, please?</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Hier, bitte. Und reichst du mir das Mango-Chutney?</span><span class="ic">🥭</span><div class="tr">Here you go. And could you pass me the mango chutney?</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Esst bitte das Raita auf, sonst wird es morgen schlecht.</span><span class="ic">🥣⚠️</span><div class="tr">Please finish the raita, otherwise it'll go bad tomorrow.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ich nehme das letzte Chapati. Es schmeckt frisch am besten.</span><span class="ic">🫓</span><div class="tr">I'll take the last chapati. It tastes best fresh.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Es ist noch etwas Reis übrig. Können wir ihn morgen essen?</span><span class="ic">🍚</span><div class="tr">There's a little rice left over. Can we eat it tomorrow?</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Nein, der Reis wird morgen trocken. Essen wir ihn lieber heute auf.</span><span class="ic">🍚🚫</span><div class="tr">No, the rice will be dry tomorrow. Let's finish it today instead.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Das Dal können wir aber morgen aufwärmen. Es schmeckt dann noch besser.</span><span class="ic">🍛♨️</span><div class="tr">But we can reheat the dal tomorrow. It tastes even better then.</div></div></div>
+  </div>
+
+  <!-- SCENE 7 -->
+  <h2><span class="n">7</span> Wie schmeckt es? <button class="playScene" data-scene="s7">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Taste, likes and dislikes.</p>
+  <div class="scene" id="s7">
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Das Essen schmeckt fantastisch! Es ist sehr lecker.</span><span class="ic">😍👌</span><div class="tr">The food tastes fantastic! It's very delicious.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Das Dal ist ein bisschen zu scharf für mich.</span><span class="ic">🌶️🥵</span><div class="tr">The dal is a bit too spicy for me.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Nimm etwas Joghurt dazu, dann ist es milder.</span><span class="ic">🥛</span><div class="tr">Have some yogurt with it, then it's milder.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Mir schmeckt das Aloo Gobi am besten. Es ist schön würzig.</span><span class="ic">🥔👍</span><div class="tr">I like the aloo gobi best. It's nicely savoury/spiced.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Ich mag keine scharfen Sachen, aber das Kheer liebe ich!</span><span class="ic">🍮❤️</span><div class="tr">I don't like spicy things, but I love the kheer!</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Das Essen ist perfekt gewürzt — nicht zu salzig und nicht zu sauer.</span><span class="ic">🧂🍋</span><div class="tr">The food is perfectly seasoned — not too salty and not too sour.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Der Nachtisch ist herrlich süß und cremig.</span><span class="ic">🍮😋</span><div class="tr">The dessert is wonderfully sweet and creamy.</div></div></div>
+  </div>
+
+  <!-- SCENE 8 -->
+  <h2><span class="n">8</span> Was gibt es morgen zum Frühstück? <button class="playScene" data-scene="s8">▶ Play scene</button></h2>
+  <p class="muted" style="margin:2px 0 0">Planning tomorrow's breakfast — and clearing up.</p>
+  <div class="scene" id="s8">
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Was möchtet ihr morgen zum Frühstück essen?</span><span class="ic">🌅🍳</span><div class="tr">What would you like to eat for breakfast tomorrow?</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Können wir Poha machen? Und dazu ein Glas Milch mit Honig.</span><span class="ic">🥣🥛🍯</span><div class="tr">Can we make poha? And a glass of milk with honey too.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Ich möchte lieber Paratha mit Joghurt und frisches Obst.</span><span class="ic">🫓🥛🍎</span><div class="tr">I'd rather have paratha with yogurt and fresh fruit.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Und für mich bitte eine Tasse Chai und ein gekochtes Ei.</span><span class="ic">☕🥚</span><div class="tr">And for me a cup of chai and a boiled egg, please.</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Gut, ich mache Poha und Paratha. Dazu gibt es Obst und Tee.</span><span class="ic">🍵🍇</span><div class="tr">Good, I'll make poha and paratha. With fruit and tea.</div></div></div>
+    <div class="line"><span class="av">👨</span><div class="txt"><div class="nm papa">Papa</div><span class="de">Danke für das leckere Essen, Schatz. Es war ein Fest!</span><span class="ic">🙏❤️</span><div class="tr">Thanks for the delicious meal, darling. It was a feast!</div></div></div>
+    <div class="line"><span class="av">👩</span><div class="txt"><div class="nm mama">Mama</div><span class="de">Gern geschehen! Jetzt räumen wir zusammen den Tisch ab.</span><span class="ic">🧹</span><div class="tr">You're welcome! Now let's clear the table together.</div></div></div>
+    <div class="line"><span class="av">👧</span><div class="txt"><div class="nm ananya">Ananya</div><span class="de">Ich wasche das Geschirr ab.</span><span class="ic">🧽🍽️</span><div class="tr">I'll wash the dishes.</div></div></div>
+    <div class="line"><span class="av">🧒</span><div class="txt"><div class="nm navya">Navya</div><span class="de">Und ich trockne ab und räume alles in den Schrank.</span><span class="ic">🧺🚪</span><div class="tr">And I'll dry up and put everything in the cupboard.</div></div></div>
+  </div>
+
+  <!-- VOCAB GLOSSARY -->
+  <h2><span class="n">📚</span> Wortschatz — the vocabulary, sorted</h2>
+  <p class="muted" style="margin:2px 0 0">Colour code: <span class="art der">der</span> = masculine, <span class="art die">die</span> = feminine, <span class="art das">das</span> = neuter. Tap any word to hear it.</p>
+
+  <div class="card">
+    <div class="voctitle">🍽️ Geschirr &amp; Besteck — crockery &amp; cutlery</div>
+    <div class="voc">
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="der Teller"><span class="art der">der</span> Teller</span><div class="tr">plate</div></div></div>
+      <div class="vitem"><span class="vic">🥣</span><div><span class="de" data-say="die Schüssel"><span class="art die">die</span> Schüssel</span><div class="tr">bowl</div></div></div>
+      <div class="vitem"><span class="vic">🥄</span><div><span class="de" data-say="der Löffel"><span class="art der">der</span> Löffel</span><div class="tr">spoon</div></div></div>
+      <div class="vitem"><span class="vic">🍴</span><div><span class="de" data-say="die Gabel"><span class="art die">die</span> Gabel</span><div class="tr">fork</div></div></div>
+      <div class="vitem"><span class="vic">🔪</span><div><span class="de" data-say="das Messer"><span class="art das">das</span> Messer</span><div class="tr">knife</div></div></div>
+      <div class="vitem"><span class="vic">🥛</span><div><span class="de" data-say="das Glas"><span class="art das">das</span> Glas</span><div class="tr">glass</div></div></div>
+      <div class="vitem"><span class="vic">🏺</span><div><span class="de" data-say="der Krug"><span class="art der">der</span> Krug</span><div class="tr">jug</div></div></div>
+      <div class="vitem"><span class="vic">☕</span><div><span class="de" data-say="die Tasse"><span class="art die">die</span> Tasse</span><div class="tr">cup</div></div></div>
+      <div class="vitem"><span class="vic">🍵</span><div><span class="de" data-say="die Untertasse"><span class="art die">die</span> Untertasse</span><div class="tr">saucer</div></div></div>
+      <div class="vitem"><span class="vic">🥄</span><div><span class="de" data-say="die Schöpfkelle"><span class="art die">die</span> Schöpfkelle</span><div class="tr">ladle</div></div></div>
+      <div class="vitem"><span class="vic">🧻</span><div><span class="de" data-say="die Serviette"><span class="art die">die</span> Serviette</span><div class="tr">napkin</div></div></div>
+      <div class="vitem"><span class="vic">🧺</span><div><span class="de" data-say="der Korb"><span class="art der">der</span> Korb</span><div class="tr">basket</div></div></div>
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="das Tablett"><span class="art das">das</span> Tablett</span><div class="tr">tray</div></div></div>
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="das Geschirr"><span class="art das">das</span> Geschirr</span><div class="tr">crockery / dishes</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="voctitle">🍳 Küche &amp; Küchengeräte — kitchen &amp; equipment</div>
+    <div class="voc">
+      <div class="vitem"><span class="vic">♨️</span><div><span class="de" data-say="der Schnellkochtopf"><span class="art der">der</span> Schnellkochtopf</span><div class="tr">pressure cooker</div></div></div>
+      <div class="vitem"><span class="vic">🍲</span><div><span class="de" data-say="der Topf"><span class="art der">der</span> Topf</span><div class="tr">pot</div></div></div>
+      <div class="vitem"><span class="vic">🥘</span><div><span class="de" data-say="die Pfanne"><span class="art die">die</span> Pfanne</span><div class="tr">pan / frying pan</div></div></div>
+      <div class="vitem"><span class="vic">🥄</span><div><span class="de" data-say="der Kochlöffel"><span class="art der">der</span> Kochlöffel</span><div class="tr">wooden cooking spoon</div></div></div>
+      <div class="vitem"><span class="vic">🔥</span><div><span class="de" data-say="der Herd"><span class="art der">der</span> Herd</span><div class="tr">stove / cooktop</div></div></div>
+      <div class="vitem"><span class="vic">🔲</span><div><span class="de" data-say="der Ofen"><span class="art der">der</span> Ofen</span><div class="tr">oven</div></div></div>
+      <div class="vitem"><span class="vic">🧊</span><div><span class="de" data-say="der Kühlschrank"><span class="art der">der</span> Kühlschrank</span><div class="tr">fridge</div></div></div>
+      <div class="vitem"><span class="vic">🗄️</span><div><span class="de" data-say="die Schublade"><span class="art die">die</span> Schublade</span><div class="tr">drawer</div></div></div>
+      <div class="vitem"><span class="vic">🚪</span><div><span class="de" data-say="der Schrank"><span class="art der">der</span> Schrank</span><div class="tr">cupboard</div></div></div>
+      <div class="vitem"><span class="vic">🕳️</span><div><span class="de" data-say="das Sieb"><span class="art das">das</span> Sieb</span><div class="tr">sieve / strainer</div></div></div>
+      <div class="vitem"><span class="vic">🪵</span><div><span class="de" data-say="das Schneidebrett"><span class="art das">das</span> Schneidebrett</span><div class="tr">cutting board</div></div></div>
+      <div class="vitem"><span class="vic">🥖</span><div><span class="de" data-say="das Nudelholz"><span class="art das">das</span> Nudelholz</span><div class="tr">rolling pin (for chapati)</div></div></div>
+      <div class="vitem"><span class="vic">🧀</span><div><span class="de" data-say="die Reibe"><span class="art die">die</span> Reibe</span><div class="tr">grater</div></div></div>
+      <div class="vitem"><span class="vic">🌀</span><div><span class="de" data-say="der Mixer"><span class="art der">der</span> Mixer</span><div class="tr">blender / mixer</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="voctitle">🥘 Essen &amp; Zutaten — food &amp; ingredients</div>
+    <div class="voc">
+      <div class="vitem"><span class="vic">🍚</span><div><span class="de" data-say="der Reis"><span class="art der">der</span> Reis</span><div class="tr">rice</div></div></div>
+      <div class="vitem"><span class="vic">🫘</span><div><span class="de" data-say="die Linsen"><span class="art die">die</span> Linsen</span><div class="tr">lentils (dal)</div></div></div>
+      <div class="vitem"><span class="vic">🥬</span><div><span class="de" data-say="das Gemüse"><span class="art das">das</span> Gemüse</span><div class="tr">vegetables</div></div></div>
+      <div class="vitem"><span class="vic">🥔</span><div><span class="de" data-say="die Kartoffel"><span class="art die">die</span> Kartoffel</span><div class="tr">potato</div></div></div>
+      <div class="vitem"><span class="vic">🥦</span><div><span class="de" data-say="der Blumenkohl"><span class="art der">der</span> Blumenkohl</span><div class="tr">cauliflower</div></div></div>
+      <div class="vitem"><span class="vic">🧅</span><div><span class="de" data-say="die Zwiebel"><span class="art die">die</span> Zwiebel</span><div class="tr">onion</div></div></div>
+      <div class="vitem"><span class="vic">🧄</span><div><span class="de" data-say="der Knoblauch"><span class="art der">der</span> Knoblauch</span><div class="tr">garlic</div></div></div>
+      <div class="vitem"><span class="vic">🫚</span><div><span class="de" data-say="der Ingwer"><span class="art der">der</span> Ingwer</span><div class="tr">ginger</div></div></div>
+      <div class="vitem"><span class="vic">🍅</span><div><span class="de" data-say="die Tomate"><span class="art die">die</span> Tomate</span><div class="tr">tomato</div></div></div>
+      <div class="vitem"><span class="vic">🌶️</span><div><span class="de" data-say="die Chili"><span class="art die">die</span> Chili</span><div class="tr">chilli</div></div></div>
+      <div class="vitem"><span class="vic">🧂</span><div><span class="de" data-say="das Salz"><span class="art das">das</span> Salz</span><div class="tr">salt</div></div></div>
+      <div class="vitem"><span class="vic">⚫</span><div><span class="de" data-say="der Pfeffer"><span class="art der">der</span> Pfeffer</span><div class="tr">pepper</div></div></div>
+      <div class="vitem"><span class="vic">🫗</span><div><span class="de" data-say="das Öl"><span class="art das">das</span> Öl</span><div class="tr">oil</div></div></div>
+      <div class="vitem"><span class="vic">🌿</span><div><span class="de" data-say="die Gewürze"><span class="art die">die</span> Gewürze</span><div class="tr">spices</div></div></div>
+      <div class="vitem"><span class="vic">🟤</span><div><span class="de" data-say="der Kreuzkümmel"><span class="art der">der</span> Kreuzkümmel</span><div class="tr">cumin</div></div></div>
+      <div class="vitem"><span class="vic">🟡</span><div><span class="de" data-say="das Kurkuma"><span class="art das">das</span> Kurkuma</span><div class="tr">turmeric</div></div></div>
+      <div class="vitem"><span class="vic">🌱</span><div><span class="de" data-say="der Koriander"><span class="art der">der</span> Koriander</span><div class="tr">coriander</div></div></div>
+      <div class="vitem"><span class="vic">🥛</span><div><span class="de" data-say="der Joghurt"><span class="art der">der</span> Joghurt</span><div class="tr">yogurt</div></div></div>
+      <div class="vitem"><span class="vic">🫓</span><div><span class="de" data-say="das Brot"><span class="art das">das</span> Brot</span><div class="tr">bread (chapati/paratha)</div></div></div>
+      <div class="vitem"><span class="vic">🍮</span><div><span class="de" data-say="der Nachtisch"><span class="art der">der</span> Nachtisch</span><div class="tr">dessert</div></div></div>
+      <div class="vitem"><span class="vic">🍎</span><div><span class="de" data-say="das Obst"><span class="art das">das</span> Obst</span><div class="tr">fruit</div></div></div>
+      <div class="vitem"><span class="vic">🥛</span><div><span class="de" data-say="die Milch"><span class="art die">die</span> Milch</span><div class="tr">milk</div></div></div>
+      <div class="vitem"><span class="vic">🍯</span><div><span class="de" data-say="der Honig"><span class="art der">der</span> Honig</span><div class="tr">honey</div></div></div>
+      <div class="vitem"><span class="vic">🍵</span><div><span class="de" data-say="der Tee"><span class="art der">der</span> Tee</span><div class="tr">tea (chai)</div></div></div>
+      <div class="vitem"><span class="vic">💧</span><div><span class="de" data-say="das Wasser"><span class="art das">das</span> Wasser</span><div class="tr">water</div></div></div>
+      <div class="vitem"><span class="vic">🥚</span><div><span class="de" data-say="das Ei"><span class="art das">das</span> Ei</span><div class="tr">egg</div></div></div>
+      <div class="vitem"><span class="vic">🍋</span><div><span class="de" data-say="die Zitrone"><span class="art die">die</span> Zitrone</span><div class="tr">lemon</div></div></div>
+      <div class="vitem"><span class="vic">🥗</span><div><span class="de" data-say="der Salat"><span class="art der">der</span> Salat</span><div class="tr">salad</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="voctitle">🕐 Mahlzeiten — meals</div>
+    <div class="voc">
+      <div class="vitem"><span class="vic">🌅</span><div><span class="de" data-say="das Frühstück"><span class="art das">das</span> Frühstück</span><div class="tr">breakfast</div></div></div>
+      <div class="vitem"><span class="vic">🌞</span><div><span class="de" data-say="das Mittagessen"><span class="art das">das</span> Mittagessen</span><div class="tr">lunch</div></div></div>
+      <div class="vitem"><span class="vic">🌙</span><div><span class="de" data-say="das Abendessen"><span class="art das">das</span> Abendessen</span><div class="tr">dinner</div></div></div>
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="das Essen"><span class="art das">das</span> Essen</span><div class="tr">food / meal</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="voctitle">👅 Geschmack &amp; Verben — taste &amp; useful verbs</div>
+    <div class="voc">
+      <div class="vitem"><span class="vic">😋</span><div><span class="de" data-say="lecker">lecker</span><div class="tr">delicious</div></div></div>
+      <div class="vitem"><span class="vic">🌶️</span><div><span class="de" data-say="scharf">scharf</span><div class="tr">spicy / hot</div></div></div>
+      <div class="vitem"><span class="vic">🍬</span><div><span class="de" data-say="süß">süß</span><div class="tr">sweet</div></div></div>
+      <div class="vitem"><span class="vic">🧂</span><div><span class="de" data-say="salzig">salzig</span><div class="tr">salty</div></div></div>
+      <div class="vitem"><span class="vic">🍋</span><div><span class="de" data-say="sauer">sauer</span><div class="tr">sour</div></div></div>
+      <div class="vitem"><span class="vic">🌿</span><div><span class="de" data-say="würzig">würzig</span><div class="tr">savoury / well-spiced</div></div></div>
+      <div class="vitem"><span class="vic">🥛</span><div><span class="de" data-say="cremig">cremig</span><div class="tr">creamy</div></div></div>
+      <div class="vitem"><span class="vic">🌾</span><div><span class="de" data-say="frisch">frisch</span><div class="tr">fresh</div></div></div>
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="essen">essen</span><div class="tr">to eat</div></div></div>
+      <div class="vitem"><span class="vic">🥤</span><div><span class="de" data-say="trinken">trinken</span><div class="tr">to drink</div></div></div>
+      <div class="vitem"><span class="vic">🍳</span><div><span class="de" data-say="kochen">kochen</span><div class="tr">to cook</div></div></div>
+      <div class="vitem"><span class="vic">🔥</span><div><span class="de" data-say="braten">braten</span><div class="tr">to fry / roast</div></div></div>
+      <div class="vitem"><span class="vic">😋</span><div><span class="de" data-say="schmecken">schmecken</span><div class="tr">to taste (good)</div></div></div>
+      <div class="vitem"><span class="vic">🤲</span><div><span class="de" data-say="reichen">reichen</span><div class="tr">to pass / hand over</div></div></div>
+      <div class="vitem"><span class="vic">🍽️</span><div><span class="de" data-say="den Tisch decken">den Tisch decken</span><div class="tr">to set the table</div></div></div>
+      <div class="vitem"><span class="vic">🧹</span><div><span class="de" data-say="den Tisch abräumen">den Tisch abräumen</span><div class="tr">to clear the table</div></div></div>
+      <div class="vitem"><span class="vic">🧽</span><div><span class="de" data-say="das Geschirr abwaschen">das Geschirr abwaschen</span><div class="tr">to wash the dishes</div></div></div>
+      <div class="vitem"><span class="vic">😋</span><div><span class="de" data-say="Hunger haben">Hunger haben</span><div class="tr">to be hungry</div></div></div>
+      <div class="vitem"><span class="vic">💧</span><div><span class="de" data-say="Durst haben">Durst haben</span><div class="tr">to be thirsty</div></div></div>
+    </div>
+  </div>
+
+  <div class="callout">🍽️ <b>Guten Appetit!</b> — that's what Germans and Austrians say before eating, like “enjoy your meal.” Reply: <span class="de">Danke, gleichfalls!</span> (“Thanks, you too!”). Try running the whole skit with the toolbar and shadowing each line out loud — it's the fastest way to make this vocabulary stick.</div>
+
+  <footer>Das deutsche Projekt · Sonder-Lektion „Am Esstisch" · für Dharmendra 🇦🇹🇮🇳<br>Over 80 food, crockery &amp; kitchen words in real conversation.</footer>
+</div>
+
+<script>
+(function(){
+  var deVoice=null, slow=false, current=null;
+  function pickVoice(){
+    var vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+    deVoice = vs.filter(function(v){return /^de/i.test(v.lang)}).sort(function(a,b){
+      var s=function(v){return (/natural|online|neural/i.test(v.name)?2:0)+(/de-DE/i.test(v.lang)?1:0)};
+      return s(b)-s(a);
+    })[0] || null;
+    var warn=document.getElementById('novoice');
+    if(warn) warn.style.display = deVoice ? 'none' : 'block';
+  }
+  if(window.speechSynthesis){ pickVoice(); window.speechSynthesis.onvoiceschanged=pickVoice; }
+  else { var w=document.getElementById('novoice'); if(w) w.style.display='block'; }
+
+  function clearPlaying(){ if(current){current.classList.remove('playing'); current=null;} }
+  function textFor(el){ return el.getAttribute('data-say') || el.textContent.trim(); }
+
+  function speak(text, el, after){
+    if(!window.speechSynthesis || !text){ if(after) after(); return; }
+    window.speechSynthesis.cancel();
+    clearPlaying();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE';
+    if(deVoice) u.voice=deVoice;
+    u.rate = slow ? 0.65 : 0.92;
+    if(el){ el.classList.add('playing'); current=el; }
+    u.onend=function(){ if(el) el.classList.remove('playing'); if(current===el)current=null; if(after) setTimeout(after,250); };
+    u.onerror=function(){ if(el) el.classList.remove('playing'); if(after) after(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  document.querySelectorAll('.de').forEach(function(el){
+    el.classList.add('speak');
+    el.addEventListener('click',function(e){ e.stopPropagation(); speak(textFor(el), el); });
+  });
+
+  // Play a whole scene
+  document.querySelectorAll('.playScene').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var scene=document.getElementById(btn.getAttribute('data-scene'));
+      if(!scene) return;
+      var lines=[].slice.call(scene.querySelectorAll('.de'));
+      var i=0;
+      (function next(){
+        if(i>=lines.length) return;
+        var el=lines[i++];
+        el.scrollIntoView({block:'center',behavior:'smooth'});
+        speak(textFor(el), el, next);
+      })();
+    });
+  });
+
+  var slowBtn=document.getElementById('slowBtn');
+  if(slowBtn) slowBtn.addEventListener('click',function(){
+    slow=!slow;
+    slowBtn.textContent = slow ? '🐢 Slower mode: on' : '🐢 Slower mode: off';
+    slowBtn.classList.toggle('on', slow);
+  });
+  var stopBtn=document.getElementById('stopBtn');
+  if(stopBtn) stopBtn.addEventListener('click',function(){
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    clearPlaying();
+  });
+})();
+</script>
+</body>
+</html>

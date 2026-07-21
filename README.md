@@ -10,6 +10,7 @@ A collection of interactive, single-page visual quick-reference guides on techni
 |-------|-------------|------|
 | **Neural Networks** | Interactive animations, analogies, step-by-step math, activation functions, network types, and quizzes | [View →](https://dharmendra-verma.github.io/Technical-topic-explainer/neural-network-explainer/) |
 | **Auth & Security** | Authentication, authorization, OAuth, JWT, SSO, API keys, RBAC, and security best practices | [View →](https://dharmendra-verma.github.io/Technical-topic-explainer/auth-quick-reference/) |
+| **Das deutsche Projekt · Am Esstisch** | Interactive German conversation skit — a family dinner with tap-to-hear lines and 80+ food, crockery & kitchen words | [View →](https://dharmendra-verma.github.io/Technical-topic-explainer/das-deutsche-projekt/) |
 
 ## Tech
 
